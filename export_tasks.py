@@ -28,10 +28,15 @@ def split_clauses(text: str) -> list[str]:
 
 
 def parse_state_settsu() -> tuple[str, list[str]]:
-    """STATE.mdの表から摂津サウナ行の (状態, 次の一手の箇条書き) を返す"""
+    """STATE.mdの「### プロジェクト」表（システム・運用表は除く）から
+    摂津サウナ行の (状態, 次の一手の箇条書き) を返す"""
     if not STATE_FILE.exists():
         return "", []
-    lines = STATE_FILE.read_text().splitlines()
+    full_text = STATE_FILE.read_text()
+    m = re.search(r"### プロジェクト\n(.*?)(?=\n### |\Z)", full_text, re.S)
+    if not m:
+        return "", []
+    lines = m.group(1).splitlines()
     status_text = ""
     actions: list[str] = []
     i = 0
