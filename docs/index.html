@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>摂津サウナ — 進捗状況</title>
+<style>
+  :root {
+    --ink: #111;
+    --sub: #555;
+    --line: #e5e2db;
+    --bg: #FAF7F1;
+    --card: #fff;
+    --blue: #0756A6;
+    --orange: #F05A24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  header {
+    padding: 28px 20px 16px;
+    border-bottom: 3px solid var(--blue);
+  }
+  header h1 {
+    margin: 0 0 4px;
+    font-size: 20px;
+  }
+  header p {
+    margin: 0;
+    color: var(--sub);
+    font-size: 13px;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  section h2 {
+    font-size: 15px;
+    margin: 0 0 12px;
+    color: var(--blue);
+  }
+  #status-text {
+    white-space: pre-wrap;
+    font-size: 14.5px;
+  }
+  ul#todo-list {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  ul#todo-list li {
+    margin-bottom: 10px;
+    font-size: 14.5px;
+  }
+  .generated {
+    text-align: center;
+    color: var(--sub);
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .empty {
+    color: var(--sub);
+    font-size: 14px;
+  }
+  @media (max-width: 375px) {
+    main { padding: 14px; }
+    section { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>NEXT SETTSU ALLIANCE — 進捗状況</h1>
+  <p>摂津サウナプロジェクトの現在地と次にやること（げんきさんのObsidianメモから自動生成）</p>
+</header>
+<main>
+  <section>
+    <h2>現在の状況</h2>
+    <div id="status-text" class="empty">読み込み中…</div>
+  </section>
+  <section>
+    <h2>次にやること</h2>
+    <ul id="todo-list"></ul>
+  </section>
+  <div class="generated" id="generated"></div>
+</main>
+<script>
+  fetch('tasks.json?_=' + Date.now())
+    .then(r => r.json())
+    .then(data => {
+      const statusEl = document.getElementById('status-text');
+      statusEl.textContent = data.status || '（現在の状況は未記入です）';
+      statusEl.classList.remove('empty');
+
+      const list = document.getElementById('todo-list');
+      if (!data.todos || data.todos.length === 0) {
+        list.innerHTML = '<li class="empty">今のところ次のアクションはありません</li>';
+      } else {
+        list.innerHTML = data.todos.map(t => `<li>${t}</li>`).join('');
+      }
+
+      const gen = new Date(data.generated);
+      document.getElementById('generated').textContent =
+        '最終更新: ' + gen.toLocaleString('ja-JP');
+    })
+    .catch(() => {
+      document.getElementById('status-text').textContent = '読み込みに失敗しました';
+    });
+</script>
+</body>
+</html>
